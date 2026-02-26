@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Химиялық реакциялар + Жасанды интеллект | 8-сынып</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Orbitron:wght@600;800&display=swap');
+
+  :root {
+    --bg: #0d1117;
+    --card: #161b22;
+    --card2: #21262d;
+    --accent: #58a6ff;
+    --accent2: #3fb950;
+    --accent3: #f78166;
+    --accent4: #d2a8ff;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --border: #30363d;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Nunito', sans-serif;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #0d1117 0%, #161b22 50%, #0d1117 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 24px 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(88,166,255,0.12) 0%, transparent 70%);
+  }
+  header h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  header p { color: var(--muted); margin-top: 6px; font-size: 0.9rem; }
+
+  /* NAV TABS */
+  .tabs {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    padding: 20px 24px 0;
+    border-bottom: 1px solid var(--border);
+    background: var(--card);
+    justify-content: center;
+  }
+  .tab-btn {
+    background: none; border: 1px solid var(--border);
+    color: var(--muted); padding: 10px 20px;
+    border-radius: 8px 8px 0 0; cursor: pointer;
+    font-family: 'Nunito', sans-serif; font-size: 0.9rem; font-weight: 700;
+    transition: all .25s;
+  }
+  .tab-btn.active, .tab-btn:hover {
+    background: var(--card2); color: var(--accent);
+    border-color: var(--accent); border-bottom-color: var(--card2);
+  }
+
+  /* SECTIONS */
+  .section { display: none; padding: 28px 24px; max-width: 960px; margin: 0 auto; }
+  .section.active { display: block; animation: fadeIn .3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  /* CARDS */
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 22px;
+    margin-bottom: 18px;
+  }
+  .card h3 { font-size: 1.1rem; margin-bottom: 10px; }
+
+  /* INFO BLOCKS */
+  .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 20px; }
+  .info-card {
+    background: var(--card2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px; text-align: center;
+  }
+  .info-card .icon { font-size: 2.4rem; margin-bottom: 10px; }
+  .info-card h4 { font-size: 1rem; margin-bottom: 8px; }
+  .info-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+
+  /* REACTION CARDS */
+  .reaction-types { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .rtype {
+    border-radius: 12px; padding: 20px;
+    border: 2px solid;
+  }
+  .rtype.blue  { border-color: var(--accent);  background: rgba(88,166,255,0.07); }
+  .rtype.green { border-color: var(--accent2); background: rgba(63,185,80,0.07); }
+  .rtype.red   { border-color: var(--accent3); background: rgba(247,129,102,0.07); }
+  .rtype h4 { font-size: 1rem; margin-bottom: 8px; }
+  .rtype .formula {
+    background: rgba(0,0,0,0.3); border-radius: 8px;
+    padding: 10px 14px; font-family: monospace; font-size: 1rem;
+    margin: 10px 0; letter-spacing: 1px;
+  }
+  .rtype p { font-size: 0.83rem; color: var(--muted); }
+
+  /* QUIZ */
+  .quiz-question { margin-bottom: 28px; }
+  .quiz-question h4 { font-size: 1rem; margin-bottom: 14px; line-height: 1.5; }
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .opt-btn {
+    background: var(--card2); border: 1.5px solid var(--border);
+    color: var(--text); padding: 12px 18px;
+    border-radius: 10px; cursor: pointer; text-align: left;
+    font-family: 'Nunito', sans-serif; font-size: 0.92rem; font-weight: 600;
+    transition: all .2s;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+  .opt-btn.correct { border-color: var(--accent2); background: rgba(63,185,80,0.15); color: var(--accent2); }
+  .opt-btn.wrong   { border-color: var(--accent3); background: rgba(247,129,102,0.12); color: var(--accent3); }
+  .opt-btn:disabled { cursor: default; }
+  .quiz-feedback { margin-top: 12px; padding: 10px 14px; border-radius: 8px; font-size: 0.88rem; display: none; }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.ok  { background: rgba(63,185,80,0.15); color: var(--accent2); }
+  .quiz-feedback.err { background: rgba(247,129,102,0.12); color: var(--accent3); }
+  .quiz-score {
+    text-align: center; padding: 28px;
+    background: var(--card2); border-radius: 14px;
+    display: none;
+  }
+  .quiz-score.show { display: block; }
+  .quiz-score .big { font-size: 3rem; font-family: 'Orbitron', sans-serif; color: var(--accent2); }
+  #next-btn, #restart-btn {
+    margin-top: 16px; padding: 11px 28px;
+    background: var(--accent); color: #000;
+    border: none; border-radius: 10px; font-weight: 800;
+    font-family: 'Nunito', sans-serif; font-size: 0.95rem;
+    cursor: pointer; transition: opacity .2s;
+  }
+  #next-btn:hover, #restart-btn:hover { opacity: 0.85; }
+
+  /* BALANCE TASK */
+  .balance-row {
+    background: var(--card2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 18px 20px;
+    margin-bottom: 14px; display: flex; align-items: center;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .balance-row .eq { font-family: monospace; font-size: 1.05rem; flex: 1; min-width: 180px; }
+  .balance-row input {
+    width: 60px; background: var(--bg); border: 1.5px solid var(--border);
+    color: var(--text); border-radius: 8px; padding: 7px 10px;
+    font-family: monospace; font-size: 1rem; text-align: center;
+  }
+  .balance-row input:focus { outline: none; border-color: var(--accent); }
+  .check-btn {
+    padding: 8px 18px; background: var(--accent2); color: #000;
+    border: none; border-radius: 8px; cursor: pointer;
+    font-weight: 800; font-family: 'Nunito', sans-serif; font-size: 0.88rem;
+    transition: opacity .2s;
+  }
+  .check-btn:hover { opacity: 0.85; }
+  .balance-result { font-size: 0.85rem; margin-left: 4px; }
+
+  /* AI SIM */
+  .ai-chat {
+    background: var(--card2); border: 1px solid var(--border);
+    border-radius: 14px; overflow: hidden;
+  }
+  .ai-chat-header {
+    background: rgba(88,166,255,0.1); border-bottom: 1px solid var(--border);
+    padding: 12px 18px; display: flex; align-items: center; gap: 10px;
+  }
+  .ai-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+  .ai-chat-msgs {
+    padding: 18px; min-height: 180px; max-height: 320px;
+    overflow-y: auto; display: flex; flex-direction: column; gap: 12px;
+  }
+  .msg { padding: 10px 14px; border-radius: 10px; max-width: 85%; font-size: 0.9rem; line-height: 1.6; }
+  .msg.user { background: rgba(88,166,255,0.15); border: 1px solid rgba(88,166,255,0.3); align-self: flex-end; color: var(--text); }
+  .msg.ai   { background: var(--card); border: 1px solid var(--border); align-self: flex-start; color: var(--text); }
+  .ai-chat-input { display: flex; gap: 10px; padding: 14px 18px; border-top: 1px solid var(--border); }
+  .ai-chat-input select {
+    flex: 1; background: var(--bg); border: 1.5px solid var(--border);
+    color: var(--text); border-radius: 8px; padding: 9px 12px;
+    font-family: 'Nunito', sans-serif; font-size: 0.88rem;
+  }
+  .ai-chat-input select:focus { outline: none; border-color: var(--accent); }
+  .send-btn {
+    padding: 9px 20px; background: var(--accent); color: #000;
+    border: none; border-radius: 8px; cursor: pointer;
+    font-weight: 800; font-family: 'Nunito', sans-serif;
+    transition: opacity .2s;
+  }
+  .send-btn:hover { opacity: 0.85; }
+
+  /* REFLECTION */
+  .reflect-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .reflect-card {
+    background: var(--card2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 18px;
+  }
+  .reflect-card h5 { margin-bottom: 10px; font-size: 0.9rem; color: var(--accent4); }
+  .reflect-card textarea {
+    width: 100%; background: var(--bg); border: 1px solid var(--border);
+    color: var(--text); border-radius: 8px; padding: 10px; font-size: 0.85rem;
+    font-family: 'Nunito', sans-serif; resize: vertical; min-height: 80px;
+  }
+  .reflect-card textarea:focus { outline: none; border-color: var(--accent4); }
+  .save-reflect {
+    margin-top: 16px; padding: 10px 24px;
+    background: var(--accent4); color: #000;
+    border: none; border-radius: 10px; cursor: pointer;
+    font-weight: 800; font-family: 'Nunito', sans-serif;
+  }
+  .reflect-output {
+    margin-top: 14px; padding: 14px; background: rgba(210,168,255,0.1);
+    border: 1px solid var(--accent4); border-radius: 10px;
+    font-size: 0.85rem; display: none;
+  }
+
+  /* BADGE */
+  .badge {
+    display: inline-block; padding: 3px 10px; border-radius: 20px;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: .5px;
+  }
+  .badge-blue  { background: rgba(88,166,255,0.2); color: var(--accent); }
+  .badge-green { background: rgba(63,185,80,0.2);  color: var(--accent2); }
+
+  /* PROGRESS BAR */
+  .prog-bar { background: var(--card2); border-radius: 100px; height: 8px; margin: 14px 0; overflow: hidden; }
+  .prog-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent4)); border-radius: 100px; transition: width .5s ease; }
+
+  /* TIMER */
+  .timer-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    background: var(--card2); border-radius: 10px; padding: 12px 18px;
+    margin-bottom: 18px;
+  }
+  .timer-bar span { font-size: 0.85rem; color: var(--muted); }
+  .timer-val { font-family: 'Orbitron', sans-serif; font-size: 1rem; color: var(--accent); }
+
+  hr { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+  .chip {
+    display: inline-block; padding: 3px 12px; border-radius: 20px;
+    background: rgba(88,166,255,0.1); color: var(--accent);
+    font-size: 0.8rem; font-weight: 700; margin: 2px;
+  }
+
+  @media (max-width: 600px) {
+    .tabs { padding: 12px 12px 0; }
+    .section { padding: 18px 14px; }
+    .balance-row { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div style="position:relative;z-index:1">
+    <h1>⚗️ Химия + Жасанды Интеллект</h1>
+    <p>8-сынып · Интерактивті дидактикалық материалдар · 45 минут</p>
+    <div style="margin-top:12px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap">
+      <span class="chip">Химиялық реакциялар</span>
+      <span class="chip">AI тексеруі</span>
+      <span class="chip">Топтық жұмыс</span>
+      <span class="chip">Рефлексия</span>
+    </div>
+  </div>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab('theory')">📖 Теория</button>
+  <button class="tab-btn" onclick="showTab('cards')">🃏 Карточкалар</button>
+  <button class="tab-btn" onclick="showTab('balance')">⚖️ Теңдеулер</button>
+  <button class="tab-btn" onclick="showTab('quiz')">🧩 Тест</button>
+  <button class="tab-btn" onclick="showTab('ai')">🤖 AI Имитациясы</button>
+  <button class="tab-btn" onclick="showTab('reflect')">💬 Рефлексия</button>
+</div>
+
+<!-- ================= THEORY ================= -->
+<div class="section active" id="theory">
+  <div class="card">
+    <h3 style="color:var(--accent); font-family:'Orbitron',sans-serif; font-size:1rem;">🧠 Жасанды интеллект дегеніміз не?</h3>
+    <p style="color:var(--muted); font-size:0.9rem; line-height:1.7; margin-top:10px;">
+      Жасанды интеллект (AI) — адамның ойлау қабілетін еліктейтін компьютерлік жүйе. Ол ақпаратты талдайды, жауап береді және болжам жасайды.
+    </p>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="icon">🔍</div>
+      <h4>Талдайды</h4>
+      <p>Ақпаратты зерттеп, мәліметтерден заңдылықтар табады</p>
+    </div>
+    <div class="info-card">
+      <div class="icon">💬</div>
+      <h4>Жауап береді</h4>
+      <p>Сұрақтарға дәл және жылдам жауап қайтарады</p>
+    </div>
+    <div class="info-card">
+      <div class="icon">🔮</div>
+      <h4>Болжайды</h4>
+      <p>Реакция өнімдерін алдын-ала анықтай алады</p>
+    </div>
+    <div class="info-card">
+      <div class="icon">✅</div>
+      <h4>Тексереді</h4>
+      <p>Теңдеулердегі қателерді табады және түзетеді</p>
+    </div>
+  </div>
+
+  <hr>
+  <h3 style="margin-bottom:14px;">⚗️ Химиялық реакция түрлері</h3>
+  <div class="reaction-types">
+    <div class="rtype blue">
+      <h4>➕ Қосылу реакциясы</h4>
+      <div class="formula">A + B → AB</div>
+      <p>Екі зат бір жаңа зат түзеді</p>
+      <div style="margin-top:12px; font-family:monospace; color:var(--accent);">2Ca + O₂ → 2CaO</div>
+    </div>
+    <div class="rtype green">
+      <h4>➖ Айырылу реакциясы</h4>
+      <div class="formula">AB → A + B</div>
+      <p>Бір зат бірнеше жаңа затқа ыдырайды</p>
+      <div style="margin-top:12px; font-family:monospace; color:var(--accent2);">2KClO₃ → 2KCl + 3O₂</div>
+    </div>
+    <div class="rtype red">
+      <h4>🔄 Орынбасу реакциясы</h4>
+      <div class="formula">A + BC → AC + B</div>
+      <p>Белсенді зат басқа затты ығыстырады</p>
+      <div style="margin-top:12px; font-family:monospace; color:var(--accent3);">Zn + 2HCl → ZnCl₂ + H₂</div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= CARDS ================= -->
+<div class="section" id="cards">
+  <div class="card">
+    <h3 style="color:var(--accent);">🃏 Зерттеу карточкалары</h3>
+    <p style="color:var(--muted); font-size:0.85rem; margin-top:6px;">Алдымен өзіңіз теңдеуді аяқтап көріңіз, содан кейін жауапты ашыңыз.</p>
+  </div>
+
+  <div id="cards-container"></div>
+</div>
+
+<!-- ================= BALANCE ================= -->
+<div class="section" id="balance">
+  <div class="card">
+    <h3 style="color:var(--accent2);">⚖️ Теңдеуді баланстау</h3>
+    <p style="color:var(--muted); font-size:0.85rem; margin-top:6px;">Коэффициенттерді енгізіп, «Тексеру» батырмасын басыңыз.</p>
+  </div>
+
+  <div id="balance-container"></div>
+</div>
+
+<!-- ================= QUIZ ================= -->
+<div class="section" id="quiz">
+  <div class="timer-bar">
+    <span>⏱️ Өткен уақыт:</span>
+    <span class="timer-val" id="quiz-timer">00:00</span>
+    <span id="quiz-progress-txt" style="color:var(--muted); font-size:0.85rem;">1 / 8</span>
+  </div>
+  <div class="prog-bar"><div class="prog-fill" id="quiz-prog" style="width:12.5%"></div></div>
+
+  <div id="quiz-container"></div>
+  <div class="quiz-score" id="quiz-score">
+    <div class="big" id="score-val">0 / 8</div>
+    <p style="color:var(--muted); margin-top:10px;" id="score-msg"></p>
+    <button id="restart-btn" onclick="restartQuiz()">🔄 Қайта бастау</button>
+  </div>
+</div>
+
+<!-- ================= AI SIM ================= -->
+<div class="section" id="ai">
+  <div class="card">
+    <h3 style="color:var(--accent);">🤖 AI Имитациясы</h3>
+    <p style="color:var(--muted); font-size:0.85rem; margin-top:6px;">Нақты AI сияқты сұрақ қойып, реакцияны тексеріңіз. Реакция таңдап «Жіберу» батырмасын басыңыз.</p>
+  </div>
+
+  <div class="ai-chat">
+    <div class="ai-chat-header">
+      <div class="ai-dot"></div>
+      <span style="font-weight:700; font-size:0.9rem;">ChemAI Assistant</span>
+      <span class="badge badge-green" style="margin-left:auto;">Онлайн</span>
+    </div>
+    <div class="ai-chat-msgs" id="chat-msgs">
+      <div class="msg ai">👋 Сәлем! Мен ChemAI. Химиялық реакция теңдеуін тексергіңіз келе ме? Төменнен реакция таңдап жіберіңіз!</div>
+    </div>
+    <div class="ai-chat-input">
+      <select id="ai-select">
+        <option value="">— Реакция таңдаңыз —</option>
+        <option value="ca">Ca + O₂ → ?</option>
+        <option value="kclо">KClO₃ → ?</option>
+        <option value="zn">Zn + HCl → ?</option>
+        <option value="h2">H₂ + O₂ → ?</option>
+        <option value="fe">Fe + CuSO₄ → ?</option>
+        <option value="na">Na + H₂O → ?</option>
+      </select>
+      <button class="send-btn" onclick="sendAI()">Жіберу ➤</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= REFLECT ================= -->
+<div class="section" id="reflect">
+  <div class="card">
+    <h3 style="color:var(--accent4);">💬 Рефлексия</h3>
+    <p style="color:var(--muted); font-size:0.85rem; margin-top:6px;">Сабақ туралы өз ойларыңызды жазыңыз.</p>
+  </div>
+
+  <div class="reflect-grid">
+    <div class="reflect-card">
+      <h5>✅ AI химия сабағында пайдалы ма?</h5>
+      <textarea id="r1" placeholder="Пікіріңізді жазыңыз..."></textarea>
+    </div>
+    <div class="reflect-card">
+      <h5>🤔 AI мұғалімді алмастыра ала ма?</h5>
+      <textarea id="r2" placeholder="Себебін түсіндіріңіз..."></textarea>
+    </div>
+    <div class="reflect-card">
+      <h5>⭐ AI-дің артықшылықтары</h5>
+      <textarea id="r3" placeholder="3 артықшылық жазыңыз..."></textarea>
+    </div>
+    <div class="reflect-card">
+      <h5>⚠️ AI-дің кемшіліктері</h5>
+      <textarea id="r4" placeholder="Ойыңызды жазыңыз..."></textarea>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-top:18px;">
+    <button class="save-reflect" onclick="saveReflect()">💾 Жауаптарды сақтау</button>
+  </div>
+  <div class="reflect-output" id="reflect-out"></div>
+</div>
+
+<script>
+// ===== TABS =====
+function showTab(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  if (id === 'quiz' && !quizStarted) startQuizTimer();
+}
+
+// ===== CARDS DATA =====
+const cardData = [
+  {
+    q: 'Ca + O₂ → ?',
+    type: 'Қосылу реакциясы',
+    answer: '2Ca + O₂ → 2CaO',
+    hint: 'Кальций оксидпен бірігеді',
+    color: 'blue'
+  },
+  {
+    q: 'KClO₃ → ?',
+    type: 'Айырылу реакциясы',
+    answer: '2KClO₃ → 2KCl + 3O₂↑',
+    hint: 'Калий хлораты қыздырғанда ыдырайды',
+    color: 'green'
+  },
+  {
+    q: 'Zn + HCl → ?',
+    type: 'Орынбасу реакциясы',
+    answer: 'Zn + 2HCl → ZnCl₂ + H₂↑',
+    hint: 'Мырыш сутекті ығыстырады',
+    color: 'red'
+  },
+  {
+    q: 'H₂ + O₂ → ?',
+    type: 'Қосылу реакциясы',
+    answer: '2H₂ + O₂ → 2H₂O',
+    hint: 'Сутек пен оттек су түзеді',
+    color: 'blue'
+  },
+  {
+    q: 'Fe + CuSO₄ → ?',
+    type: 'Орынбасу реакциясы',
+    answer: 'Fe + CuSO₄ → FeSO₄ + Cu',
+    hint: 'Темір мысты ығыстырады',
+    color: 'red'
+  }
+];
+
+const colorMap = { blue: 'var(--accent)', green: 'var(--accent2)', red: 'var(--accent3)' };
+
+function buildCards() {
+  const cont = document.getElementById('cards-container');
+  cardData.forEach((c, i) => {
+    const color = colorMap[c.color];
+    const div = document.createElement('div');
+    div.className = 'balance-row';
+    div.style.flexDirection = 'column'; div.style.alignItems = 'flex-start';
+    div.innerHTML = `
+      <div style="display:flex; align-items:center; gap:10px; width:100%; justify-content:space-between;">
+        <div>
+          <span class="badge" style="background:rgba(88,166,255,0.15); color:${color}; margin-bottom:6px; display:inline-block;">${c.type}</span>
+          <div style="font-family:monospace; font-size:1.15rem;">${c.q}</div>
+        </div>
+        <button class="check-btn" style="background:${color}" onclick="toggleCard(${i})">👁️ Жауап</button>
+      </div>
+      <div id="card-ans-${i}" style="display:none; margin-top:12px; width:100%; border-top:1px solid var(--border); padding-top:12px;">
+        <div style="font-family:monospace; font-size:1.05rem; color:${color}; margin-bottom:6px;">${c.answer}</div>
+        <div style="font-size:0.83rem; color:var(--muted);">💡 ${c.hint}</div>
+      </div>
+    `;
+    cont.appendChild(div);
+  });
+}
+function toggleCard(i) {
+  const el = document.getElementById('card-ans-' + i);
+  el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+buildCards();
+
+// ===== BALANCE =====
+const balanceData = [
+  { eq: '__Ca + __O₂ → __CaO', fields: ['a','b','c'], answer: [2,1,2], label: 'Ca + O₂ → CaO' },
+  { eq: '__KClO₃ → __KCl + __O₂', fields: ['a','b','c'], answer: [2,2,3], label: 'KClO₃ → KCl + O₂' },
+  { eq: '__Zn + __HCl → __ZnCl₂ + __H₂', fields: ['a','b','c','d'], answer: [1,2,1,1], label: 'Zn + HCl → ZnCl₂ + H₂' },
+  { eq: '__H₂ + __O₂ → __H₂O', fields: ['a','b','c'], answer: [2,1,2], label: 'H₂ + O₂ → H₂O' },
+];
+
+function buildBalance() {
+  const cont = document.getElementById('balance-container');
+  balanceData.forEach((b, i) => {
+    const parts = b.eq.split('__');
+    let inputsHtml = '';
+    parts.forEach((part, pi) => {
+      if (pi > 0) inputsHtml += `<input type="number" min="1" max="9" id="bal-${i}-${pi-1}" placeholder="?">`;
+      inputsHtml += `<span style="font-family:monospace; font-size:1.05rem;">${part}</span>`;
+    });
+    const div = document.createElement('div');
+    div.className = 'balance-row';
+    div.innerHTML = `
+      <div style="flex:1; display:flex; align-items:center; flex-wrap:wrap; gap:4px;">${inputsHtml}</div>
+      <button class="check-btn" onclick="checkBalance(${i})">Тексеру</button>
+      <span class="balance-result" id="bres-${i}"></span>
+    `;
+    cont.appendChild(div);
+  });
+}
+function checkBalance(i) {
+  const b = balanceData[i];
+  let ok = true;
+  for (let j = 0; j < b.answer.length; j++) {
+    const val = parseInt(document.getElementById(`bal-${i}-${j}`)?.value);
+    if (val !== b.answer[j]) { ok = false; break; }
+  }
+  const res = document.getElementById('bres-' + i);
+  res.textContent = ok ? '✅ Дұрыс!' : '❌ Қате, қайта көріңіз';
+  res.style.color = ok ? 'var(--accent2)' : 'var(--accent3)';
+}
+buildBalance();
+
+// ===== QUIZ =====
+const quizData = [
+  { q: 'Қосылу реакциясына қандай теңдеу сәйкес келеді?', opts: ['2KClO₃ → 2KCl + 3O₂', '2Ca + O₂ → 2CaO', 'Zn + 2HCl → ZnCl₂ + H₂', 'Fe + CuSO₄ → FeSO₄ + Cu'], ans: 1, exp: '2Ca + O₂ → 2CaO — екі зат бір заттың пайда болуымен аяқталады, яғни қосылу реакциясы.' },
+  { q: 'Айырылу реакциясында не болады?', opts: ['Екі зат бір зат түзеді', 'Бір зат бірнеше затқа ыдырайды', 'Белсенді зат басқасын ығыстырады', 'Реакция болмайды'], ans: 1, exp: 'Айырылу реакциясында бір күрделі зат қарапайым заттарға немесе жаңа заттарға ыдырайды.' },
+  { q: 'Zn + 2HCl → ZnCl₂ + H₂ — бұл қандай реакция?', opts: ['Қосылу', 'Айырылу', 'Орынбасу', 'Алмасу'], ans: 2, exp: 'Мырыш (Zn) сутекті (H) тұз қышқылынан ығыстырады, яғни орынбасу реакциясы.' },
+  { q: '2KClO₃ → 2KCl + 3O₂ теңдеуіндегі оттектің коэффициенті?', opts: ['1', '2', '3', '4'], ans: 2, exp: '3O₂ — O₂ алдындағы коэффициент 3-ке тең.' },
+  { q: 'AI химиядағы қандай қызметті атқара алады?', opts: ['Тек есептер шығарады', 'Реакция өнімдерін болжайды және тексереді', 'Тек мәтін жазады', 'Зертханалық жұмыс жасайды'], ans: 1, exp: 'AI реакция өнімдерін болжай алады, теңдеулерді тексереді және қателерді табады.' },
+  { q: 'Fe + CuSO₄ → FeSO₄ + Cu реакциясындағы пайда болатын металл?', opts: ['Темір (Fe)', 'Күкірт (S)', 'Мыс (Cu)', 'Сутек (H)'], ans: 2, exp: 'Темір мысты ерітіндіден ығыстырады, нәтижесінде таза мыс (Cu) бөлінеді.' },
+  { q: '2H₂ + O₂ → 2H₂O реакциясы қандай тип?', opts: ['Айырылу', 'Алмасу', 'Орынбасу', 'Қосылу'], ans: 3, exp: 'Сутек пен оттек бірігіп су түзеді — бұл қосылу (синтез) реакциясы.' },
+  { q: 'Химиялық теңдеуді баланстау дегеніміз не?', opts: ['Реакция атауын табу', 'Зат атауын жазу', 'Коэффициенттер арқылы атом санын теңестіру', 'Реакцияны суреттеу'], ans: 2, exp: 'Баланстау — реакцияның екі жағындағы атом санын коэффициенттер арқылы теңестіру.' },
+];
+
+let qIdx = 0, score = 0, answered = false, quizStarted = false;
+let timerInterval, elapsed = 0;
+
+function startQuizTimer() {
+  quizStarted = true;
+  timerInterval = setInterval(() => {
+    elapsed++;
+    const m = String(Math.floor(elapsed/60)).padStart(2,'0');
+    const s = String(elapsed%60).padStart(2,'0');
+    document.getElementById('quiz-timer').textContent = `${m}:${s}`;
+  }, 1000);
+}
+
+function buildQuestion() {
+  const cont = document.getElementById('quiz-container');
+  const q = quizData[qIdx];
+  document.getElementById('quiz-prog').style.width = ((qIdx+1)/quizData.length*100) + '%';
+  document.getElementById('quiz-progress-txt').textContent = `${qIdx+1} / ${quizData.length}`;
+  cont.innerHTML = `
+    <div class="card quiz-question">
+      <h4>${qIdx+1}. ${q.q}</h4>
+      <div class="options">
+        ${q.opts.map((o,i) => `<button class="opt-btn" onclick="chooseOpt(${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}
+      </div>
+      <div class="quiz-feedback" id="qfeed"></div>
+      ${qIdx < quizData.length - 1
+        ? `<button id="next-btn" style="display:none" onclick="nextQ()">Келесі сұрақ →</button>`
+        : `<button id="next-btn" style="display:none; background:var(--accent2)" onclick="finishQuiz()">Нәтижені көру 🏆</button>`
+      }
+    </div>`;
+  answered = false;
+}
+
+function chooseOpt(i) {
+  if (answered) return;
+  answered = true;
+  const q = quizData[qIdx];
+  const btns = document.querySelectorAll('.opt-btn');
+  btns.forEach(b => b.disabled = true);
+  btns[i].classList.add(i === q.ans ? 'correct' : 'wrong');
+  if (i !== q.ans) btns[q.ans].classList.add('correct');
+  if (i === q.ans) score++;
+  const feed = document.getElementById('qfeed');
+  feed.textContent = (i === q.ans ? '✅ Дұрыс! ' : '❌ Қате. ') + q.exp;
+  feed.className = 'quiz-feedback show ' + (i === q.ans ? 'ok' : 'err');
+  document.getElementById('next-btn').style.display = 'inline-block';
+}
+
+function nextQ() { qIdx++; buildQuestion(); }
+
+function finishQuiz() {
+  clearInterval(timerInterval);
+  document.getElementById('quiz-container').innerHTML = '';
+  document.getElementById('quiz-prog').style.width = '100%';
+  const sc = document.getElementById('quiz-score');
+  sc.classList.add('show');
+  document.getElementById('score-val').textContent = `${score} / ${quizData.length}`;
+  const pct = score / quizData.length;
+  const msgs = ['🌱 Әлі үйрену керек!', '💪 Жаман емес, жалғастыр!', '🌟 Өте жақсы нәтиже!', '🏆 Тамаша! Сен химик болуға лайықсың!'];
+  document.getElementById('score-msg').textContent = pct < 0.4 ? msgs[0] : pct < 0.65 ? msgs[1] : pct < 0.9 ? msgs[2] : msgs[3];
+}
+
+function restartQuiz() {
+  qIdx = 0; score = 0; elapsed = 0; answered = false; quizStarted = true;
+  clearInterval(timerInterval);
+  document.getElementById('quiz-score').classList.remove('show');
+  buildQuestion();
+  timerInterval = setInterval(() => {
+    elapsed++;
+    const m = String(Math.floor(elapsed/60)).padStart(2,'0');
+    const s = String(elapsed%60).padStart(2,'0');
+    document.getElementById('quiz-timer').textContent = `${m}:${s}`;
+  }, 1000);
+}
+
+buildQuestion();
+
+// ===== AI SIM =====
+const aiResponses = {
+  ca: {
+    user: 'Ca + O₂ → ? теңдеуін тексер',
+    ai: `📊 <b>Теңдеу талдауы: Ca + O₂ → CaO</b><br><br>
+✅ Реакция типі: <b>Қосылу реакциясы</b><br>
+⚖️ Баланстауыл теңдеу: <b>2Ca + O₂ → 2CaO</b><br><br>
+🔍 Тексеру:<br>
+&nbsp; • Ca: сол жақта 2, оң жақта 2 ✅<br>
+&nbsp; • O: сол жақта 2, оң жақта 2 ✅<br><br>
+💡 Кальций оксиді (CaO) — ақ түсті қатты зат, «сөндірілмеген әк» деп аталады.`
+  },
+  kclо: {
+    user: 'KClO₃ → ? теңдеуін тексер',
+    ai: `📊 <b>Теңдеу талдауы: KClO₃ → KCl + O₂</b><br><br>
+✅ Реакция типі: <b>Айырылу реакциясы</b><br>
+⚖️ Баланстауыл теңдеу: <b>2KClO₃ → 2KCl + 3O₂↑</b><br><br>
+🔍 Тексеру:<br>
+&nbsp; • K: 2 = 2 ✅<br>
+&nbsp; • Cl: 2 = 2 ✅<br>
+&nbsp; • O: 6 = 6 ✅<br><br>
+💡 Реакция MnO₂ катализаторымен немесе қыздыру арқылы жүреді. O₂ газ ретінде бөлінеді.`
+  },
+  zn: {
+    user: 'Zn + HCl → ? теңдеуін тексер',
+    ai: `📊 <b>Теңдеу талдауы: Zn + HCl → ?</b><br><br>
+✅ Реакция типі: <b>Орынбасу реакциясы</b><br>
+⚖️ Баланстауыл теңдеу: <b>Zn + 2HCl → ZnCl₂ + H₂↑</b><br><br>
+🔍 Тексеру:<br>
+&nbsp; • Zn: 1 = 1 ✅<br>
+&nbsp; • H: 2 = 2 ✅<br>
+&nbsp; • Cl: 2 = 2 ✅<br><br>
+💡 Мырыш белсенді металл, сутекті тұз қышқылынан ығыстырады. Сутек газ ретінде бөлінеді.`
+  },
+  h2: {
+    user: 'H₂ + O₂ → ? теңдеуін тексер',
+    ai: `📊 <b>Теңдеу талдауы: H₂ + O₂ → H₂O</b><br><br>
+✅ Реакция типі: <b>Қосылу реакциясы</b><br>
+⚖️ Баланстауыл теңдеу: <b>2H₂ + O₂ → 2H₂O</b><br><br>
+🔍 Тексеру:<br>
+&nbsp; • H: 4 = 4 ✅<br>
+&nbsp; • O: 2 = 2 ✅<br><br>
+💡 Бұл — «сутектің жануы» реакциясы. Өнім — таза су (H₂O). Энергия бөлінеді.`
+  },
+  fe: {
+    user: 'Fe + CuSO₄ → ? теңдеуін тексер',
+    ai: `📊 <b>Теңдеу талдауы: Fe + CuSO₄ → ?</b><br><br>
+✅ Реакция типі: <b>Орынбасу реакциясы</b><br>
+⚖️ Баланстауыл теңдеу: <b>Fe + CuSO₄ → FeSO₄ + Cu</b><br><br>
+🔍 Тексеру:<br>
+&nbsp; • Fe: 1 = 1 ✅<br>
+&nbsp; • Cu: 1 = 1 ✅<br>
+&nbsp; • SO₄: 1 = 1 ✅<br><br>
+💡 Темір (Fe) мысты (Cu) ерітіндіден ығыстырады. Металл активтілігі: Fe > Cu.`
+  },
+  na: {
+    user: 'Na + H₂O → ? теңдеуін тексер',
+    ai: `📊 <b>Теңдеу талдауы: Na + H₂O → ?</b><br><br>
+✅ Реакция типі: <b>Орынбасу реакциясы</b><br>
+⚖️ Баланстауыл теңдеу: <b>2Na + 2H₂O → 2NaOH + H₂↑</b><br><br>
+🔍 Тексеру:<br>
+&nbsp; • Na: 2 = 2 ✅<br>
+&nbsp; • H: 4 = 4 ✅<br>
+&nbsp; • O: 2 = 2 ✅<br><br>
+⚠️ Натрий сумен қатты реакцияға түседі! Сутек бөлінеді, жылу шығады — қауіпті.`
+  }
+};
+
+function sendAI() {
+  const sel = document.getElementById('ai-select').value;
+  if (!sel) return;
+  const msgs = document.getElementById('chat-msgs');
+  const r = aiResponses[sel];
+
+  const umsg = document.createElement('div');
+  umsg.className = 'msg user';
+  umsg.textContent = r.user;
+  msgs.appendChild(umsg);
+
+  const typing = document.createElement('div');
+  typing.className = 'msg ai';
+  typing.innerHTML = '<i style="color:var(--muted)">⏳ ChemAI жауап дайындап жатыр...</i>';
+  msgs.appendChild(typing);
+  msgs.scrollTop = msgs.scrollHeight;
+
+  setTimeout(() => {
+    typing.innerHTML = r.ai;
+    msgs.scrollTop = msgs.scrollHeight;
+  }, 1200);
+
+  document.getElementById('ai-select').value = '';
+}
+
+// ===== REFLECT =====
+function saveReflect() {
+  const vals = ['r1','r2','r3','r4'].map(id => document.getElementById(id).value.trim());
+  if (vals.every(v => !v)) {
+    alert('Кем дегенде бір жауап жазыңыз!');
+    return;
+  }
+  const labels = ['AI пайдалы ма?', 'AI мұғалімді алмастыра ма?', 'Артықшылықтар', 'Кемшіліктер'];
+  let html = '<h5 style="color:var(--accent4); margin-bottom:12px;">📋 Сіздің жауаптарыңыз сақталды:</h5>';
+  vals.forEach((v, i) => {
+    if (v) html += `<p style="margin-bottom:8px;"><strong style="color:var(--muted)">${labels[i]}:</strong> ${v}</p>`;
+  });
+  const out = document.getElementById('reflect-out');
+  out.innerHTML = html;
+  out.style.display = 'block';
+  out.scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
